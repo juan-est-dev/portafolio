@@ -6,27 +6,29 @@ const icons: Record<string, string> = {
   stack: '<path d="M12 2 2 7l10 5 10-5-10-5ZM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>',
   erp: '<path d="M3 3h18v4H3zM3 10h8v11H3zM15 10h6v11h-6z" stroke-linecap="round" stroke-linejoin="round"/>',
   automation: '<path d="M12 3v3m0 12v3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M3 12h3m12 0h3M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="3"/>',
-  ai: '<rect x="5" y="7" width="14" height="12" rx="2"/><path d="M12 3v4M9 2v2M15 2v2M2 12h3M2 16h3M19 12h3M19 16h3" stroke-linecap="round"/><circle cx="9.5" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1.2" fill="currentColor" stroke="none"/>',
-  integration: '<path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M8 16v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2M4 12h16M8 8h8M8 16h8" stroke-linecap="round" stroke-linejoin="round"/>',
+  ai: '<rect x="5" y="7" width="14" height="12" rx="2"/><path d="M12 3v4M2 12h3M2 16h3M19 12h3M19 16h3" stroke-linecap="round"/><circle cx="9.5" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1.2" fill="currentColor" stroke="none"/>',
+  integration: '<path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M8 16v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2M4 12h16" stroke-linecap="round" stroke-linejoin="round"/>',
 };
 ---
 
-<section class="section" id="servicios">
-  <div class="container">
-    <header class="sec-head" data-reveal>
+<section id="servicios" class="panel" data-reveal>
+  <div class="panel-head">
+    <span class="dots"><span></span><span></span><span></span></span>
+    <span class="panel-path">~/servicios</span>
+    <span class="panel-tag">{services.length} módulos</span>
+  </div>
+  <div class="panel-body">
+    <header class="sec-head">
       <p class="eyebrow">Qué hago</p>
-      <h2 class="section-title">Soluciones de extremo a extremo</h2>
-      <p class="section-lead">
-        Desde la arquitectura hasta el despliegue. Sistemas empresariales que automatizan,
-        integran y escalan.
-      </p>
+      <h2 class="sec-title">Soluciones de extremo a extremo</h2>
+      <p class="sec-lead">Desde la arquitectura hasta el despliegue. Sistemas empresariales que automatizan, integran y escalan.</p>
     </header>
 
-    <div class="grid-services">
+    <div class="svc-grid">
       {services.map((s, i) => (
-        <article class="card service" data-reveal style={`--delay: ${i * 70}ms`}>
-          <span class="service-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" set:html={icons[s.icon]} />
+        <article class="svc" data-reveal style={`--delay:${i * 60}ms`}>
+          <span class="svc-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" set:html={icons[s.icon]} />
           </span>
           <h3>{s.title}</h3>
           <p>{s.desc}</p>
@@ -37,22 +39,29 @@ const icons: Record<string, string> = {
 </section>
 
 <style>
-  .sec-head { margin-bottom: 3rem; }
-  .grid-services {
+  .svc-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.2rem;
-  }
-  .service h3 { font-size: 1.15rem; margin: 1rem 0 0.5rem; letter-spacing: -0.01em; }
-  .service p { color: var(--text-dim); font-size: 0.95rem; }
-  .service-icon {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
     border-radius: 12px;
+    overflow: hidden;
+  }
+  .svc {
+    background: var(--panel);
+    padding: 1.5rem;
+    transition: background 0.3s var(--ease);
+  }
+  .svc:hover { background: var(--elev); }
+  .svc-ico {
+    display: grid; place-items: center;
+    width: 44px; height: 44px; border-radius: 11px;
     color: var(--accent);
     background: rgba(56, 225, 255, 0.08);
     border: 1px solid var(--border);
   }
+  .svc-ico svg { width: 22px; height: 22px; }
+  .svc h3 { font-size: 1.08rem; margin: 1rem 0 0.5rem; letter-spacing: -0.01em; }
+  .svc p { color: var(--dim); font-size: 0.92rem; }
 </style>

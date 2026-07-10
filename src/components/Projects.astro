@@ -1,33 +1,35 @@
 ---
 import { projects } from '../data/site';
+import ProjectCover from './ProjectCover.astro';
 ---
 
-<section class="section" id="proyectos">
-  <div class="container">
-    <header class="sec-head" data-reveal>
+<section id="proyectos" class="panel" data-reveal>
+  <div class="panel-head">
+    <span class="dots"><span></span><span></span><span></span></span>
+    <span class="panel-path">~/proyectos</span>
+    <span class="panel-tag">{projects.length} items</span>
+  </div>
+  <div class="panel-body">
+    <header class="sec-head">
       <p class="eyebrow">Trabajo seleccionado</p>
-      <h2 class="section-title">Proyectos</h2>
-      <p class="section-lead">
-        Sistemas reales en producción: ERPs, IA aplicada, automatización y experiencias web.
-      </p>
+      <h2 class="sec-title">Proyectos</h2>
+      <p class="sec-lead">Sistemas reales en producción: ERPs, IA aplicada, automatización y experiencias web.</p>
     </header>
 
-    <div class="proj-grid">
+    <div class="prj-grid">
       {projects.map((p, i) => (
-        <article
-          class:list={['card', 'proj', { featured: p.highlight }]}
-          data-reveal
-          style={`--delay: ${i * 70}ms`}
-        >
-          <div class="proj-top">
-            <span class="proj-cat">{p.category}</span>
-            {p.highlight && <span class="proj-badge">Destacado</span>}
+        <article class="prj" data-reveal style={`--delay:${i * 60}ms`}>
+          <ProjectCover pattern={p.pattern} accent={p.accent} label={p.category} />
+          <div class="prj-body">
+            <div class="prj-top">
+              <h3>{p.title}</h3>
+              {p.highlight && <span class="prj-star" title="Destacado">★</span>}
+            </div>
+            <p>{p.desc}</p>
+            <ul class="prj-tags">
+              {p.tags.map((t) => <li class="chip">{t}</li>)}
+            </ul>
           </div>
-          <h3>{p.title}</h3>
-          <p>{p.desc}</p>
-          <ul class="proj-tags">
-            {p.tags.map((t) => <li class="chip">{t}</li>)}
-          </ul>
         </article>
       ))}
     </div>
@@ -35,50 +37,28 @@ import { projects } from '../data/site';
 </section>
 
 <style>
-  .sec-head { margin-bottom: 3rem; }
-  .proj-grid {
+  .prj-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 1.1rem;
   }
-  .proj { display: flex; flex-direction: column; }
-  .proj.featured {
-    border-color: var(--border-strong);
-    background: linear-gradient(180deg, rgba(56, 225, 255, 0.05), var(--bg-soft));
+  .prj {
+    display: flex; flex-direction: column;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
   }
-  @media (min-width: 900px) {
-    .proj.featured { grid-column: span 1; }
+  .prj:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-2);
+    box-shadow: 0 24px 50px -26px rgba(0, 0, 0, 0.85);
   }
-  .proj-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.9rem;
-  }
-  .proj-cat {
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .proj-badge {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    padding: 0.2rem 0.5rem;
-    border-radius: 6px;
-    color: var(--accent-3);
-    border: 1px solid rgba(43, 212, 160, 0.3);
-    background: rgba(43, 212, 160, 0.08);
-  }
-  .proj h3 { font-size: 1.25rem; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
-  .proj p { color: var(--text-dim); font-size: 0.95rem; flex: 1; }
-  .proj-tags {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-top: 1.3rem;
-  }
+  .prj-body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+  .prj-top { display: flex; align-items: flex-start; gap: 0.6rem; }
+  .prj-top h3 { font-size: 1.14rem; letter-spacing: -0.01em; flex: 1; }
+  .prj-star { color: var(--accent-3); font-size: 1rem; }
+  .prj-body p { color: var(--dim); font-size: 0.92rem; margin-top: 0.55rem; flex: 1; }
+  .prj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
 </style>

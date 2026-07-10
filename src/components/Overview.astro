@@ -1,0 +1,187 @@
+---
+import { site, metrics, coreSkills, activityLog } from '../data/site';
+---
+
+<section id="inicio" class="ov" data-reveal>
+  <!-- Identidad -->
+  <article class="panel ov-id">
+    <div class="panel-head">
+      <span class="dots"><span></span><span></span><span></span></span>
+      <span class="panel-path">~/{site.handle} — overview</span>
+      <span class="panel-tag">● live</span>
+    </div>
+    <div class="panel-body">
+      <p class="eyebrow">{site.status}</p>
+      <h1 class="ov-name">{site.name}</h1>
+      <p class="ov-role"><span class="c">&gt;</span> <span id="role"></span><span class="caret">▮</span></p>
+      <p class="ov-intro">{site.intro}</p>
+      <div class="ov-actions">
+        <a href="#proyectos" class="btn btn-primary">
+          Ver proyectos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#contacto" class="btn btn-ghost">Contactar</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- Métricas -->
+  <article class="panel ov-metrics">
+    <div class="panel-head"><span class="panel-path">// métricas</span></div>
+    <div class="panel-body metrics-grid">
+      {metrics.map((m) => (
+        <div class="metric">
+          <span class="metric-val" data-count={m.value}>{m.value}</span>
+          <span class="metric-lbl">{m.label}</span>
+        </div>
+      ))}
+    </div>
+  </article>
+
+  <!-- Carga del sistema (skills) -->
+  <article class="panel ov-load">
+    <div class="panel-head"><span class="panel-path">// carga del sistema</span></div>
+    <div class="panel-body">
+      {coreSkills.map((s) => (
+        <div class="load-row">
+          <div class="load-top"><span>{s.label}</span><b>{s.value}%</b></div>
+          <div class="load-track"><i data-bar={s.value}></i></div>
+        </div>
+      ))}
+    </div>
+  </article>
+
+  <!-- Actividad -->
+  <article class="panel ov-log">
+    <div class="panel-head">
+      <span class="dots"><span></span><span></span><span></span></span>
+      <span class="panel-path">~/actividad.log</span>
+    </div>
+    <div class="panel-body log-body">
+      {activityLog.map((l, i) => (
+        <p class="log-line" style={`--i:${i}`}><span class="log-ok">✓</span> {l}</p>
+      ))}
+      <p class="log-line log-cursor" style={`--i:${activityLog.length}`}><span class="log-ok">▸</span> <span class="blink">_</span></p>
+    </div>
+  </article>
+</section>
+
+<style>
+  .ov {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 2.5vw, 1.4rem);
+  }
+
+  /* Identidad */
+  .ov-name {
+    font-size: clamp(2.2rem, 8vw, 3.6rem);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1.02;
+    margin-top: 0.8rem;
+    background: linear-gradient(180deg, #fff 35%, #a9b6cd);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .ov-role {
+    font-family: var(--mono);
+    font-size: clamp(1rem, 3.5vw, 1.4rem);
+    color: var(--accent);
+    margin-top: 0.8rem; min-height: 1.5em;
+  }
+  .ov-role .c { color: var(--accent-2); }
+  .caret { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .blink { animation: blink 1s steps(1) infinite; color: var(--accent); }
+  .ov-intro { color: var(--dim); margin-top: 1.2rem; max-width: 56ch; font-size: 1.02rem; }
+  .ov-actions { display: flex; gap: 0.8rem; margin-top: 1.6rem; flex-wrap: wrap; }
+  .ov-actions .btn { flex: 1 1 auto; }
+
+  /* Métricas */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    padding: 0;
+    border-radius: 0;
+  }
+  .metric {
+    background: var(--panel);
+    padding: 1.2rem;
+    display: flex; flex-direction: column; gap: 0.3rem;
+  }
+  .metric-val {
+    font-family: var(--mono); font-size: 1.9rem; font-weight: 600;
+    background: linear-gradient(135deg, var(--accent), var(--accent-3));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .metric-lbl { font-size: 0.8rem; color: var(--faint); }
+
+  /* Carga */
+  .load-row { margin-bottom: 1.1rem; }
+  .load-row:last-child { margin-bottom: 0; }
+  .load-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 0.45rem; font-size: 0.88rem;
+  }
+  .load-top b { font-family: var(--mono); color: var(--accent); font-size: 0.82rem; }
+  .load-track { height: 7px; border-radius: 6px; background: rgba(120, 160, 220, 0.1); overflow: hidden; }
+  .load-track i {
+    display: block; height: 100%; width: 0;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 12px -2px var(--glow);
+    transition: width 1.1s var(--ease);
+  }
+
+  /* Log */
+  .log-body { font-family: var(--mono); font-size: 0.82rem; }
+  .log-line {
+    color: var(--dim); padding: 0.18rem 0;
+    opacity: 0; transform: translateX(-8px);
+    animation: logIn 0.5s var(--ease) forwards;
+    animation-delay: calc(var(--i) * 0.5s + 0.3s);
+  }
+  .log-ok { color: var(--ok); }
+  .log-cursor .log-ok { color: var(--accent); }
+  @keyframes logIn { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .log-line { opacity: 1; transform: none; animation: none; } }
+
+  /* ===== Desktop: mosaico de widgets ===== */
+  @media (min-width: 760px) {
+    .ov {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: min-content;
+    }
+    .ov-id { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1180px) {
+    .ov { grid-template-columns: 1.4fr 1fr; }
+    .ov-id { grid-column: 1; grid-row: 1 / span 2; }
+    .ov-metrics { grid-column: 2; grid-row: 1; }
+    .ov-load { grid-column: 2; grid-row: 2; }
+    .ov-log { grid-column: 1 / -1; }
+  }
+</style>
+
+<script>
+  import { site } from '../data/site';
+  const el = document.getElementById('role');
+  if (el) {
+    const roles: string[] = site.roles;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      el.textContent = roles[0];
+    } else {
+      let ri = 0, ci = 0, del = false;
+      const tick = () => {
+        const w = roles[ri];
+        ci += del ? -1 : 1;
+        el.textContent = w.slice(0, ci);
+        if (!del && ci === w.length) { del = true; return setTimeout(tick, 1600); }
+        if (del && ci === 0) { del = false; ri = (ri + 1) % roles.length; }
+        setTimeout(tick, del ? 40 : 70);
+      };
+      tick();
+    }
+  }
+</script>

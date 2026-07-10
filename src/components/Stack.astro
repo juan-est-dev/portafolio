@@ -1,27 +1,30 @@
 ---
 import { stack } from '../data/site';
+const total = stack.reduce((n, c) => n + c.items.length, 0);
 ---
 
-<section class="section" id="stack">
-  <div class="container">
-    <header class="sec-head" data-reveal>
+<section id="stack" class="panel" data-reveal>
+  <div class="panel-head">
+    <span class="dots"><span></span><span></span><span></span></span>
+    <span class="panel-path">~/stack</span>
+    <span class="panel-tag">{total} tecnologías</span>
+  </div>
+  <div class="panel-body">
+    <header class="sec-head">
       <p class="eyebrow">Tecnologías</p>
-      <h2 class="section-title">El ecosistema que integro</h2>
-      <p class="section-lead">
-        Más de 30 tecnologías conectadas en un mismo flujo de trabajo. La herramienta correcta
-        para cada capa del sistema.
-      </p>
+      <h2 class="sec-title">El ecosistema que integro</h2>
+      <p class="sec-lead">Más de {total} tecnologías conectadas en un mismo flujo de trabajo. La herramienta correcta para cada capa del sistema.</p>
     </header>
 
-    <div class="stack-grid">
+    <div class="stk-grid">
       {stack.map((cat, i) => (
-        <div class="card stack-cat" data-reveal style={`--delay: ${i * 80}ms`}>
-          <div class="stack-cat-head">
-            <span class="stack-dot"></span>
+        <div class="stk-cat" data-reveal style={`--delay:${i * 70}ms`}>
+          <div class="stk-head">
+            <span class="stk-dot"></span>
             <h3>{cat.group}</h3>
-            <span class="stack-count">{cat.items.length}</span>
+            <span class="stk-count">{`0${cat.items.length}`}</span>
           </div>
-          <ul class="stack-list">
+          <ul class="stk-list">
             {cat.items.map((t) => <li class="chip">{t}</li>)}
           </ul>
         </div>
@@ -31,40 +34,24 @@ import { stack } from '../data/site';
 </section>
 
 <style>
-  .sec-head { margin-bottom: 3rem; }
-  .stack-grid {
+  .stk-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    gap: 1rem;
   }
-  .stack-cat-head {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 1.1rem;
+  .stk-cat {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    transition: border-color 0.3s;
   }
-  .stack-cat-head h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
-  .stack-dot {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 10px var(--glow);
-  }
-  .stack-count {
-    margin-left: auto;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-faint);
-  }
-  .stack-list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .stack-cat .chip { transition: color 0.25s, border-color 0.25s, transform 0.25s; }
-  .stack-cat .chip:hover {
-    color: var(--accent);
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
-  }
+  .stk-cat:hover { border-color: var(--border-2); }
+  .stk-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+  .stk-head h3 { font-size: 1rem; letter-spacing: -0.01em; }
+  .stk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--glow); }
+  .stk-count { margin-left: auto; font-family: var(--mono); font-size: 0.72rem; color: var(--faint); }
+  .stk-list { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .stk-cat .chip { transition: color 0.2s, border-color 0.2s, transform 0.2s; }
+  .stk-cat .chip:hover { color: var(--accent); border-color: var(--border-2); transform: translateY(-2px); }
 </style>

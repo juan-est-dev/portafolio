@@ -24,7 +24,7 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#05070d" />
+    <meta name="theme-color" content="#06080f" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -36,7 +36,7 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -44,28 +44,23 @@ const {
     <slot />
 
     <script>
-      // Scroll reveal global
+      // Reveal al hacer scroll
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
             if (e.isIntersecting) {
               e.target.classList.add('is-visible');
+              // dispara medidores de progreso si los hay
+              e.target.querySelectorAll<HTMLElement>('[data-bar]').forEach((b) => {
+                b.style.width = (b.dataset.bar || '0') + '%';
+              });
               io.unobserve(e.target);
             }
           }
         },
-        { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+        { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
       );
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-
-      // Spotlight en cards (sigue el cursor)
-      document.querySelectorAll<HTMLElement>('.card').forEach((card) => {
-        card.addEventListener('pointermove', (ev) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${ev.clientX - r.left}px`);
-          card.style.setProperty('--my', `${ev.clientY - r.top}px`);
-        });
-      });
     </script>
   </body>
 </html>
