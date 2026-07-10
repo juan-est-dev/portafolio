@@ -1,0 +1,155 @@
+---
+import { site } from '../data/site';
+
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#enfoque', label: 'Enfoque' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">EC</span>
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Principal">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <a href="#contacto" class="btn btn-primary nav-cta">Trabajemos</a>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile" id="nav-mobile">
+    {links.map((l) => <a href={l.href} data-close>{l.label}</a>)}
+    <a href="#contacto" class="btn btn-primary" data-close>Trabajemos</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: background 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled {
+    background: rgba(5, 7, 13, 0.72);
+    backdrop-filter: blur(14px) saturate(140%);
+    border-bottom-color: var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 72px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 700;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #04121a;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 6px 20px -8px var(--glow);
+  }
+  .brand-name { font-size: 0.98rem; letter-spacing: -0.01em; }
+
+  .nav-links {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .nav-links a {
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.25s, background 0.25s;
+  }
+  .nav-links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+
+  .nav-cta { padding: 0.6rem 1.1rem; font-size: 0.9rem; }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: 0;
+    padding: 8px;
+  }
+  .nav-toggle span {
+    width: 22px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform 0.3s var(--ease), opacity 0.3s;
+  }
+  .nav-toggle[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-mobile {
+    display: none;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0 var(--pad) 1.2rem;
+    background: rgba(5, 7, 13, 0.95);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-mobile.open { display: flex; }
+  .nav-mobile a {
+    padding: 0.8rem 0.5rem;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .nav-mobile a.btn { justify-content: center; border-bottom: 0; color: #04121a; margin-top: 0.5rem; }
+
+  @media (max-width: 860px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-toggle { display: flex; }
+  }
+</style>
+
+<script>
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('nav-toggle');
+  const mobile = document.getElementById('nav-mobile');
+
+  const onScroll = () => nav?.classList.toggle('scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toggle?.addEventListener('click', () => {
+    const open = mobile?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(!!open));
+  });
+  mobile?.querySelectorAll('[data-close]').forEach((a) =>
+    a.addEventListener('click', () => {
+      mobile.classList.remove('open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>

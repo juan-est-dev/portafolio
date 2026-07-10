@@ -1,0 +1,66 @@
+---
+import { differentiators } from '../data/site';
+---
+
+<section class="section" id="enfoque">
+  <div class="container about-grid">
+    <div class="about-copy" data-reveal>
+      <p class="eyebrow">Enfoque</p>
+      <h2 class="section-title">Arquitectura antes que código</h2>
+      <p class="section-lead">
+        No solo programo: diseño. Combino conocimiento técnico con comprensión real de procesos
+        administrativos y financieros para construir sistemas robustos, escalables y mantenibles.
+      </p>
+      <p class="about-text">
+        Mi diferencial es pensar el sistema completo — desde la base de datos hasta la experiencia
+        de usuario — con un objetivo constante: reducir el trabajo manual y usar la IA como
+        herramienta de productividad dentro de operaciones empresariales reales.
+      </p>
+    </div>
+
+    <ul class="about-list" data-reveal style="--delay: 120ms">
+      {differentiators.map((d, i) => (
+        <li>
+          <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+          <span>{d}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .about-text { color: var(--text-dim); margin-top: 1.3rem; }
+  .about-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .about-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 500;
+    transition: padding-left 0.3s var(--ease), color 0.3s;
+  }
+  .about-list li:hover { padding-left: 0.6rem; color: var(--accent); }
+  .idx {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    opacity: 0.7;
+  }
+  @media (max-width: 860px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+</style>
